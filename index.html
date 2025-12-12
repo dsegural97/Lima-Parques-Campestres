@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lima: Parques y Campestres</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- HERO ------------------------------------------------------- -->
+    <header class="hero">
+      <div class="hero-inner container">
+        <p class="hero-kicker">Guía práctica para salir de la rutina</p>
+        <h1>Lima: Parques y Campestres</h1>
+        <p class="hero-subtitle">
+          Descubre lugares para ir con tu familia, pareja o amigos.
+          Marca dónde ya fuiste y abre Waze o Google Maps en un solo clic.
+        </p>
+
+        <div class="hero-pills">
+          <span class="hero-pill">☑ Marca <strong>"He ido"</strong></span>
+          <span class="hero-pill">🚗 Usa accesos directos a <strong>Maps / Waze</strong></span>
+          <span class="hero-pill">⭐ Guarda tus <strong>favoritos</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- BARRA DE BÚSQUEDA Y ORDEN -------------------------------- -->
+      <section class="toolbar">
+        <div class="toolbar-top">
+          <div class="search-box">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar por nombre, distrito o tipo..."
+            />
+          </div>
+          <div class="sort-box">
+            <select id="sortSelect">
+              <option value="az">Ordenar A–Z</option>
+              <option value="za">Ordenar Z–A</option>
+              <option value="newest">Más nuevos primero</option>
+              <option value="oldest">Más antiguos primero</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- FILTROS ------------------------------------------------- -->
+        <div class="filters-row">
+          <div class="filters-group">
+            <span class="filters-label">Tipo:</span>
+            <div class="chip-group">
+              <button class="chip-filter is-active" data-filter-type="all">
+                Todos
+              </button>
+              <button class="chip-filter" data-filter-type="parque">
+                Parques
+              </button>
+              <button class="chip-filter" data-filter-type="fundo">
+                Campestres / Fundos
+              </button>
+            </div>
+          </div>
+
+          <div class="filters-group">
+            <span class="filters-label">Ideal para:</span>
+            <div class="chip-group">
+              <button class="chip-filter is-active" data-filter-ideal="all">
+                Todos
+              </button>
+              <button class="chip-filter" data-filter-ideal="familia">
+                Familia
+              </button>
+              <button class="chip-filter" data-filter-ideal="pareja">
+                Pareja
+              </button>
+              <button class="chip-filter" data-filter-ideal="amigos">
+                Amigos
+              </button>
+              <button class="chip-filter" data-filter-ideal="mascotas">
+                Mascotas
+              </button>
+              <button class="chip-filter" data-filter-ideal="juegos">
+                Con juegos
+              </button>
+            </div>
+          </div>
+
+          <div class="filters-group">
+            <span class="filters-label">Presupuesto:</span>
+            <div class="chip-group">
+              <button class="chip-filter is-active" data-filter-budget="any">
+                Cualquiera
+              </button>
+              <button class="chip-filter" data-filter-budget="low">
+                Bajo
+              </button>
+              <button class="chip-filter" data-filter-budget="medium">
+                Medio
+              </button>
+              <button class="chip-filter" data-filter-budget="high">
+                Alto
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOGGLES ------------------------------------------------- -->
+        <div class="toggles-row">
+          <div class="toggles-left">
+            <label class="toggle">
+              <input type="checkbox" id="onlyPendingToggle" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Solo pendientes</span>
+            </label>
+
+            <label class="toggle">
+              <input type="checkbox" id="compactToggle" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Modo compacto</span>
+            </label>
+
+            <label class="toggle">
+              <input type="checkbox" id="darkModeToggle" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Modo oscuro</span>
+            </label>
+          </div>
+
+          <div class="progress-info">
+            <span class="progress-label" id="progressLabel">0/0 (0%)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTADOS ---------------------------------------------- -->
+      <section class="results-section">
+        <div class="section-header">
+          <h2 class="section-title">Resultados</h2>
+        </div>
+        <div id="resultsContainer" class="results-grid"></div>
+      </section>
+
+      <!-- FOOTER / DONACIONES ------------------------------------- -->
+      <section class="support-section">
+        <div class="support-card">
+          <div class="support-text">
+            <h3>¿Te ayuda esta guía? Invítame un cafecito ☕</h3>
+            <p>
+              Tu apoyo ayuda a mantener el sitio en línea, seguir agregando
+              parques y fundos nuevos y probar mejoras como fotos, reseñas
+              y favoritos.
+            </p>
+            <ul>
+              <li>Mantener el sitio en línea.</li>
+              <li>Explorar y registrar nuevos lugares.</li>
+              <li>Mejorar filtros, fotos y experiencias.</li>
+            </ul>
+            <p class="support-hint">
+              Escanea el código con Yape y listo. ¡Gracias!
+            </p>
+          </div>
+          <div class="support-qr">
+            <!-- Asegúrate de tener este archivo en la carpeta del proyecto
+                 o cambia el src por tu propia ruta -->
+            <img
+              src="img/yape-david.png"
+              alt="Yape QR - David Alexander Segura La Torre"
+            />
+            <p class="support-name">David Alexander Segura La Torre</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAB -------------------------------------------------------- -->
+    <button id="addBtn" class="fab" type="button">+</button>
+
+    <!-- MODAL: NUEVO LUGAR ---------------------------------------- -->
+    <div id="addModal" class="modal-overlay" hidden>
+      <div class="modal-dialog">
+        <header class="modal-header">
+          <h2>Nuevo lugar</h2>
+          <button
+            type="button"
+            class="modal-close"
+            id="addCloseXs"
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
+        </header>
+
+        <form id="addForm" class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="addName">Nombre</label>
+              <input
+                id="addName"
+                type="text"
+                placeholder="Parque de la Amistad"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="addDistrict">Distrito</label>
+              <input
+                id="addDistrict"
+                type="text"
+                placeholder="Santiago de Surco"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="addType">Tipo</label>
+              <select id="addType">
+                <option value="parque">Parque</option>
+                <option value="fundo">Campestre / Fundo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Ideal para</label>
+            <div class="checkbox-row">
+              <label><input type="checkbox" name="ideal" value="familia" /> Familia</label>
+              <label><input type="checkbox" name="ideal" value="pareja" /> Pareja</label>
+              <label><input type="checkbox" name="ideal" value="amigos" /> Amigos</label>
+              <label><input type="checkbox" name="ideal" value="mascotas" /> Mascotas</label>
+              <label><input type="checkbox" name="ideal" value="juegos" /> Con juegos</label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Servicios</label>
+            <div class="checkbox-row">
+              <label><input type="checkbox" name="service" value="juegos" /> Juegos para niños</label>
+              <label><input type="checkbox" name="service" value="estacionamiento" /> Estacionamiento</label>
+              <label><input type="checkbox" name="service" value="baños" /> Baños</label>
+              <label><input type="checkbox" name="service" value="parrillas" /> Parrillas</label>
+              <label><input type="checkbox" name="service" value="mascotas" /> Pet friendly</label>
+              <label><input type="checkbox" name="service" value="comida" /> Comida cerca</label>
+              <label><input type="checkbox" name="service" value="laguna" /> Laguna</label>
+              <label><input type="checkbox" name="service" value="vista" /> Buena vista</label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="addNotes">Notas</label>
+            <textarea
+              id="addNotes"
+              rows="3"
+              placeholder="Ej: Llegar temprano, llevar bloqueador, evitar días muy llenos, etc."
+            ></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="addVideo">URL TikTok / YouTube (opcional)</label>
+              <input
+                id="addVideo"
+                type="url"
+                placeholder="https://www.tiktok.com/..."
+              />
+            </div>
+            <div class="form-field">
+              <label for="addMapUrl">URL de Google Maps</label>
+              <input
+                id="addMapUrl"
+                type="url"
+                placeholder="https://maps.app.goo.gl/..."
+              />
+            </div>
+          </div>
+
+          <footer class="modal-footer">
+            <button
+              type="button"
+              class="btn-secondary"
+              id="addCancel"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">
+              Guardar
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: DETALLE DE LUGAR ----------------------------------- -->
+    <div id="detailModal" class="modal-overlay" hidden>
+      <div class="modal-dialog modal-dialog-wide">
+        <header class="modal-header">
+          <div>
+            <h2 id="detailName">Nombre del lugar</h2>
+            <p class="detail-subtitle">
+              <span id="detailDistrict"></span>
+              ·
+              <span id="detailType"></span>
+            </p>
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            id="detailClose"
+            aria-label="Cerrar detalle"
+          >
+            ×
+          </button>
+        </header>
+
+        <div class="modal-body modal-body-split">
+          <div class="detail-left">
+            <div class="detail-metrics">
+              <div class="detail-metric">
+                <span class="metric-label">Tiempo aprox.</span>
+                <span class="metric-value" id="detailTime">
+                  No disponible
+                </span>
+              </div>
+              <div class="detail-metric">
+                <span class="metric-label">Distancia aprox.</span>
+                <span class="metric-value" id="detailDistance">
+                  No disponible
+                </span>
+              </div>
+            </div>
+
+            <div class="detail-status-row">
+              <p id="detailStatus">Estado: Pendiente por visitar</p>
+              <p id="detailLastVisit" class="detail-last-visit"></p>
+            </div>
+
+            <div class="detail-section">
+              <h3>Servicios</h3>
+              <div id="detailServices" class="detail-services"></div>
+            </div>
+
+            <div class="detail-section">
+              <h3>Notas</h3>
+              <p id="detailNotesText" class="detail-notes-text">
+                Sin notas adicionales.
+              </p>
+              <textarea
+                id="detailNotesInput"
+                rows="4"
+                placeholder="Escribe aquí tus comentarios. Se guardan automáticamente en unos segundos."
+              ></textarea>
+            </div>
+
+            <div class="detail-section">
+              <h3>Video / enlace</h3>
+              <div id="detailVideo" class="detail-video">
+                Sin video o enlace adicional.
+              </div>
+            </div>
+          </div>
+
+          <aside class="detail-right">
+            <h3>Accesos rápidos</h3>
+            <p class="detail-tip">
+              Usa estos accesos para abrir directamente el lugar en tu app de
+              navegación favorita y mantener tu registro de visitas al día.
+            </p>
+            <button
+              class="btn-pill btn-maps full-width"
+              id="detailMapsBtn"
+              type="button"
+            >
+              📍 Abrir en Maps
+            </button>
+            <button
+              class="btn-pill btn-waze full-width"
+              id="detailWazeBtn"
+              type="button"
+            >
+              🚗 Abrir en Waze
+            </button>
+            <button
+              class="btn-pill btn-secondary full-width"
+              id="detailVisitedBtn"
+              type="button"
+            >
+              Marcar como visitado
+            </button>
+            <button
+              class="btn-pill btn-favorite full-width"
+              id="detailFavoriteBtn"
+              type="button"
+            >
+              Agregar a favoritos
+            </button>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

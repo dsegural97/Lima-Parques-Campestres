@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="320" height="180" fill="url(#bg)" rx="18"/>
+
+  <!-- Césped -->
+  <rect x="0" y="115" width="320" height="65" fill="#bbf7d0"/>
+
+  <!-- Árboles -->
+  <g fill="#22c55e">
+    <circle cx="40" cy="80" r="20"/>
+    <rect x="35" y="90" width="10" height="25" fill="#16a34a"/>
+
+    <circle cx="280" cy="70" r="18"/>
+    <rect x="275" y="80" width="10" height="25" fill="#16a34a"/>
+  </g>
+
+  <!-- Personitas (familia / pareja / amigos) -->
+  <!-- Familia -->
+  <g transform="translate(70,100)">
+    <circle cx="0" cy="-12" r="7" fill="#f9a8d4"/>
+    <rect x="-4" y="-6" width="8" height="20" rx="4" fill="#fb7185"/>
+
+    <circle cx="18" cy="-12" r="7" fill="#fee2e2"/>
+    <rect x="14" y="-6" width="8" height="20" rx="4" fill="#fb923c"/>
+
+    <circle cx="9" cy="-18" r="5" fill="#facc15"/>
+    <rect x="7" y="-14" width="4" height="14" rx="2" fill="#f97316"/>
+  </g>
+
+  <!-- Pareja -->
+  <g transform="translate(150,105)">
+    <circle cx="0" cy="-12" r="7" fill="#bfdbfe"/>
+    <rect x="-4" y="-6" width="8" height="20" rx="4" fill="#60a5fa"/>
+
+    <circle cx="16" cy="-12" r="7" fill="#fed7aa"/>
+    <rect x="12" y="-6" width="8" height="20" rx="4" fill="#fb7185"/>
+  </g>
+
+  <!-- Amigos -->
+  <g transform="translate(230,105)">
+    <circle cx="-8" cy="-12" r="6" fill="#fee2e2"/>
+    <rect x="-11" y="-6" width="6" height="18" rx="3" fill="#f97316"/>
+
+    <circle cx="8" cy="-12" r="6" fill="#e0f2fe"/>
+    <rect x="5" y="-6" width="6" height="18" rx="3" fill="#22c55e"/>
+  </g>
+
+  <!-- Sol -->
+  <circle cx="260" cy="28" r="10" fill="#fde047" opacity="0.9"/>
+</svg>
